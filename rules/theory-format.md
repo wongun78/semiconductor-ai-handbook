@@ -1,8 +1,8 @@
-# Định dạng bài lý thuyết
+# Theory format
 
-Sau tiêu đề bài cấp 1, dùng đúng hai mục cấp 2 theo thứ tự sau.
+Use one level-one lesson title followed by exactly two level-two sections. The Vietnamese lessons use these literal headings in order.
 
-1. `## 1. Toán gốc` hoặc `## 1. Khái niệm & Toán gốc` trình bày khái niệm, ký hiệu, công thức và trực giác toán học.
-2. `## 2. Ý nghĩa trong nhà máy bán dẫn` giải thích cách diễn giải khái niệm trong bối cảnh sản xuất.
+1. `## 1. Toán gốc` or `## 1. Khái niệm & Toán gốc` introduces the concepts, notation, formulas, and mathematical intuition.
+2. `## 2. Ý nghĩa trong nhà máy bán dẫn` explains how to interpret those concepts in a semiconductor fab.
 
-Chỉ trình bày toán và khái niệm. Không đưa mã Python, bài tập hoặc ghi chú Git vào bài.
+Keep lessons focused on mathematics and concepts. Exclude Python code, exercises, and Git notes.

@@ -1,17 +1,17 @@
-# Hướng dẫn làm việc
+# Repository guide
 
-Bắt đầu bằng `git status`, xác nhận nhánh `main` và đọc quy tắc liên quan trước khi sửa.
+Start with `git status`, confirm the branch is `main`, and read the relevant rules before editing.
 
-- [Phạm vi và văn phong](rules/scope-and-voice.md) áp dụng cho mọi nội dung.
-- [Định dạng lý thuyết](rules/theory-format.md) áp dụng cho `theory/*.md`.
-- [Quy ước thực hành](rules/lab-conventions.md) áp dụng cho `labs/*.ipynb`.
-- [Quản lý kho và số liệu chuẩn](rules/repo-and-metrics.md) áp dụng khi cập nhật README hoặc trích dẫn kết quả SECOM.
+- [Scope and voice](rules/scope-and-voice.md) applies to all content.
+- [Theory format](rules/theory-format.md) covers `theory/*.md`.
+- [Lab conventions](rules/lab-conventions.md) covers `labs/*.ipynb`.
+- [Repository and metrics](rules/repo-and-metrics.md) is the single source of truth for Chapter 1 SECOM results. Consult it when updating the [README](README.md) or citing results.
 
-Mặc định bảo vệ `theory/` và `labs/`. Chỉ chỉnh sửa trong phạm vi người dùng đã phê duyệt rõ ràng. Giữ nguyên kết quả đã xác minh, kể cả đầu ra lưu trong notebook. Giữ nguyên thay đổi của người dùng.
+Protect `theory/` and `labs/` by default. Edit only within the scope the user explicitly approves. Preserve verified results, saved notebook outputs, and existing user changes.
 
 ## Definition of Done
 
-- Kiểm tra tệp, liên kết và quy tắc tương ứng với phạm vi thay đổi.
-- Đối chiếu kết quả SECOM với bảng chuẩn, không tính lại.
-- Chạy kiểm tra phù hợp, `git diff --check`, `git status` và `git diff --stat`. Kiểm tra cả tệp mới và xác nhận không có dữ liệu SECOM trong danh sách chờ commit.
-- Báo cáo tệp thay đổi, kết quả kiểm tra và vấn đề còn lại. Chờ người dùng duyệt trước khi commit hoặc push.
+- Check affected files, links, and applicable rules.
+- Compare quoted SECOM results with the reference tables without recomputing them.
+- Run targeted checks, `git diff --check`, `git status`, and `git diff --stat`. Review new files and confirm that no raw SECOM data is staged.
+- Report changes, checks, and outstanding issues. Wait for user approval before committing or pushing.

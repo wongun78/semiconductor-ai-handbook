@@ -1,10 +1,10 @@
 # semiconductor-ai-handbook
 
-## English Research Summary
+## Research summary
 
-**Research question.** At a fixed alert threshold, how many semiconductor manufacturing failures can each model detect, how many false alarms does it raise, and which features consistently contribute to XGBoost predictions?
+**Research question.** At a fixed alert threshold, how do logistic regression and XGBoost compare on failure detection and false alarms in semiconductor manufacturing? Which features consistently rank highest in XGBoost predictions?
 
-**Method.** UCI SECOM contains 1,567 samples with 590 features, 104 failures (6.64%) and 41,951 missing values. We compared an always-pass baseline, logistic regression and XGBoost using five random stratified folds (seed 42). Each model learned only from its training fold. We pooled out-of-fold (OOF) predictions and classified scores of 0.50 or higher as failures.
+**Method.** UCI SECOM contains 1,567 samples with 590 features, 104 failures (6.64%) and 41,951 missing values. We compared an always-pass baseline, logistic regression and XGBoost using five random stratified folds (seed 42). In each split, we fit the models and any preprocessing steps using only the training data. We pooled out-of-fold (OOF) predictions and classified scores of 0.50 or higher as failures.
 
 ### Verified results
 
@@ -14,11 +14,11 @@
 | Logistic Regression | 24 | 80 | 202 | 10.62% | 23.08% | 0.4537 | 0.1266 |
 | XGBoost 3.5.0 | 20 | 84 | 54 | 27.03% | 19.23% | 0.4223 | 0.1816 |
 
-TP counts detected failures, FN missed failures and FP false alarms. Always Pass raises no alerts, so its precision is undefined. Lower balanced error rate (BER) and higher average precision (AP) indicate better performance. AP uses continuous scores across thresholds.
+TP counts detected failures, FN counts missed failures, and FP counts false alarms. Always Pass raises no alerts, so its precision is undefined. Lower balanced error rate (BER) and higher average precision (AP) indicate better performance. AP uses continuous scores across thresholds.
 
 Logistic regression detected more failures, while XGBoost raised fewer false alarms and achieved the highest AP.
 
-**TreeSHAP stability.** Of the 27 distinct features in the union of the validation folds’ top 10 by mean absolute SHAP value, 3/27 appeared in all five lists. `Feature_060` ranked first in 5/5 folds.
+**TreeSHAP stability.** We ranked features by mean absolute SHAP value (MeanAbsSHAP) on each validation fold. Of the features that reached the top 10 at least once, 3/27 appeared in all five lists. `Feature_060` ranked first in 5/5 folds.
 
 | Feature | MeanAbsSHAP |
 |---|---:|
@@ -41,22 +41,22 @@ Logistic regression detected more failures, while XGBoost raised fewer false ala
 | [Logistic regression baseline](labs/01_secom_baseline.ipynb) | [Open in Colab](https://colab.research.google.com/github/wongun78/semiconductor-ai-handbook/blob/main/labs/01_secom_baseline.ipynb) |
 | [XGBoost and TreeSHAP stability](labs/02_secom_xgb_shap_stability.ipynb) | [Open in Colab](https://colab.research.google.com/github/wongun78/semiconductor-ai-handbook/blob/main/labs/02_secom_xgb_shap_stability.ipynb) |
 
-Each notebook downloads SECOM independently. In a fresh Colab session, select **Runtime → Run all**. Compare the printed versions with the reference environment before comparing results.
+Both notebooks include Vietnamese explanations. Each downloads SECOM independently. In a fresh Colab session, select **Runtime → Run all**. Compare the printed versions with the reference environment before comparing results.
 
-**Reference versions:** NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, XGBoost 3.5.0.
+**Reference environment.** NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, XGBoost 3.5.0.
 
-## Chương 1 · Mục lục lý thuyết
+## Chapter 1 · Theory lessons in Vietnamese
 
-1. [Trung bình cộng và tỷ lệ đạt](theory/ch1_l1_mean_yield.md)
-2. [Phương sai và độ lệch chuẩn](theory/ch1_l2_variance_std.md)
-3. [Trung vị và giá trị ngoại lai](theory/ch1_l3_median_outlier.md)
-4. [Chuẩn hóa Z-score và so sánh cảm biến khác đơn vị](theory/ch1_l4_zscore.md)
-5. [Dữ liệu dạng bảng, ô trống và chống rò rỉ dữ liệu](theory/ch1_l5_tabular_nan_leakage.md)
-6. [Mất cân bằng dữ liệu và thước đo đánh giá mô hình](theory/ch1_l6_imbalance_metrics.md)
-7. [Hồi quy Logistic](theory/ch1_l7_logistic_regression.md)
-8. [Cây quyết định, Random Forest và XGBoost](theory/ch1_l8_trees_rf_xgboost.md)
-9. [Giải thích mô hình bằng Feature Importance và SHAP](theory/ch1_l9_feature_importance_shap.md)
+1. [Mean and yield](theory/ch1_l1_mean_yield.md)
+2. [Variance and standard deviation](theory/ch1_l2_variance_std.md)
+3. [Median and outliers](theory/ch1_l3_median_outlier.md)
+4. [Z-scores for comparing sensors with different units](theory/ch1_l4_zscore.md)
+5. [Tabular data, missing values, and data leakage](theory/ch1_l5_tabular_nan_leakage.md)
+6. [Class imbalance and evaluation metrics](theory/ch1_l6_imbalance_metrics.md)
+7. [Logistic regression](theory/ch1_l7_logistic_regression.md)
+8. [Decision trees, random forests, and XGBoost](theory/ch1_l8_trees_rf_xgboost.md)
+9. [Interpreting models with feature importance and SHAP](theory/ch1_l9_feature_importance_shap.md)
 
-## Cấu trúc kho
+## Repository guide
 
-[theory/](theory/) chứa các bài lý thuyết và [labs/](labs/) chứa notebook thực hành. Xem [AGENTS.md](AGENTS.md) để tra cứu [quy tắc của kho](rules/) và các bước kiểm tra trước khi bàn giao.
+Browse [theory lessons](theory/) and [lab notebooks](labs/). For editing guidelines and review checks, see [AGENTS.md](AGENTS.md) and the [project rules](rules/).

@@ -1,26 +1,26 @@
-# Quản lý kho và số liệu chuẩn
+# Repository and metrics
 
-Đây là nguồn chuẩn duy nhất cho kết quả SECOM Chương 1. Không tính lại hoặc thay đổi các số liệu này. Khi cập nhật [README](../README.md), sao chép nguyên giá trị và đối chiếu từng hàng.
+This file is the single source of truth for Chapter 1 SECOM results. Never recompute or change these values. When updating the [README](../README.md), copy the values exactly and compare each row against the tables below.
 
-Không bao giờ commit `secom.zip` hoặc thư mục `secom/` đã giải nén ở bất kỳ cấp nào.
+Never commit `secom.zip` or an extracted `secom/` directory anywhere in the repository.
 
-## Chương 1 · Kết quả SECOM đã xác minh
+## Chapter 1 · Verified SECOM results
 
-SECOM có 1,567 x 590 (mẫu × đặc trưng), 104 mẫu lỗi (6.64%) và 41,951 ô NaN. Đánh giá bằng dự đoán ngoài mẫu có phân tầng (5-fold Stratified OOF), ngưỡng phân lớp 0.50.
+SECOM contains 1,567 samples with 590 features, 104 failures (6.64%), and 41,951 missing values. Evaluation used 5-fold stratified out-of-fold predictions and a classification threshold of 0.50.
 
-| Mô hình | TP | FN | FP | Precision | Recall | BER | AP |
+| Model | TP | FN | FP | Precision | Recall | BER | AP |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Always Pass | 0 | 104 | 0 | — | 0.00% | 0.5000 | 0.0664 |
 | Logistic Regression | 24 | 80 | 202 | 10.62% | 23.08% | 0.4537 | 0.1266 |
 | XGBoost 3.5.0 | 20 | 84 | 54 | 27.03% | 19.23% | 0.4223 | 0.1816 |
 
-TP là số mẫu lỗi được phát hiện, FN là số mẫu lỗi bị bỏ sót và FP là số mẫu đạt bị báo lỗi. Always Pass không dự đoán mẫu nào là lỗi nên Precision không xác định. BER là tỷ lệ lỗi cân bằng và AP là độ chính xác trung bình (Average Precision).
+TP counts detected failures, FN counts missed failures, and FP counts false alarms. Always Pass raises no alerts, so its precision is undefined. BER stands for balanced error rate and AP for average precision.
 
-### Độ ổn định của TreeSHAP
+### TreeSHAP stability
 
-Có 3/27 đặc trưng ổn định qua 5/5 fold. `Feature_060` đứng hạng 1 trong 5/5 fold.
+Of the features that ranked in the top 10 in at least one validation fold, 3/27 appeared in the top 10 in 5/5 folds. `Feature_060` ranked first in 5/5 folds.
 
-| Đặc trưng | MeanAbsSHAP |
+| Feature | MeanAbsSHAP |
 |---|---:|
 | `Feature_060` | 0.3305 |
 | `Feature_034` | 0.2169 |

@@ -1,15 +1,15 @@
-# Quy ước thực hành
+# Lab conventions
 
-## Quy tắc chung
+## All notebooks
 
-- Mỗi notebook chạy độc lập từ đầu đến cuối trong phiên Google Colab mới. Nêu nguồn dữ liệu và cách tải.
-- Ghi phiên bản thư viện, seed khi có yếu tố ngẫu nhiên, cách chia dữ liệu và tiêu chí đánh giá. Chọn cách chia phù hợp với thời điểm dự đoán và đơn vị cần đánh giá.
-- Trong mỗi fold hoặc lần chia dữ liệu, chỉ fit các bước tiền xử lý, chọn đặc trưng và mô hình trên tập huấn luyện tương ứng. Chỉ áp dụng các bước đã học cho tập giữ lại.
-- Kiểm tra đầu ra trước khi chia sẻ. Chỉ lưu kết quả cần thiết, không để lộ đường dẫn cá nhân, thông tin xác thực hoặc dữ liệu thô.
+- Make each notebook runnable from start to finish in a fresh Google Colab session. Identify the data source and explain how to load it.
+- Record library versions, random seeds where applicable, the split strategy, and evaluation metrics. Choose splits that reflect when predictions are made and which samples or groups the model must generalize to.
+- For each split or fold, fit preprocessing steps, feature selectors, and models only on the training partition. Apply the fitted pipeline to held-out data without refitting.
+- Review saved outputs before sharing. Keep only necessary results and exclude personal paths, credentials, and raw data.
 
-## Chương 1 · SECOM
+## Chapter 1 · SECOM
 
-- Tự tải SECOM từ UCI khi thiếu dữ liệu và đọc trực tiếp từ tệp ZIP.
-- Quy ước lỗi là lớp dương. Dùng `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` với seed 42.
-- Ghép dự đoán ngoài mẫu (OOF) theo thứ tự dòng gốc, mỗi dòng đúng một lần. Dùng ngưỡng 0.50 để phân lớp và điểm liên tục cho AP.
-- Khi trích dẫn kết quả Chương 1, dùng [số liệu chuẩn](repo-and-metrics.md).
+- Download SECOM from UCI automatically if absent and read the files directly from the ZIP archive.
+- Treat failure as the positive class. Use `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`.
+- Collect one out-of-fold (OOF) prediction per sample in the original row order. Classify scores at or above 0.50 as failures. Use continuous scores for average precision (AP).
+- Cite the [verified Chapter 1 results](repo-and-metrics.md).

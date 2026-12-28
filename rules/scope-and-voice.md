@@ -1,5 +1,7 @@
-# Phạm vi và văn phong
+# Scope and voice
 
-Chỉ viết về Case A — Smart Manufacturing, Industrial AI và Data Science trong nhà máy bán dẫn. Gắn khái niệm với dữ liệu quy trình, tỷ lệ đạt, phát hiện lỗi hoặc quyết định kiểm tra tại nhà máy.
+Cover only Case A — smart manufacturing, industrial AI, and data science for semiconductor fabs. Connect concepts to process data, yield, failure detection, or inspection decisions.
 
-Viết tiếng Việt ngắn gọn. Trong `README.md`, có thể dùng phần Research Summary bằng tiếng Anh và liên kết Open in Colab để giảng viên quốc tế dễ xem và chạy thử nghiệm. Giải thích thuật ngữ khi xuất hiện lần đầu và giữ nguyên tên mô hình, tệp, biến. Phân biệt kết quả quan sát với giả thuyết về nguyên nhân lỗi.
+Write the [README](../README.md), [agent guide](../AGENTS.md), and rules in English. Use English link labels and include Open in Colab links for international readers. Keep existing lessons and notebook explanations in Vietnamese. For future English lessons, propose a separate `theory/en/` directory and preserve the Vietnamese originals.
+
+Define technical terms on first use. Preserve model names, filenames, and variable names. Distinguish observed results from hypotheses about failure causes.
