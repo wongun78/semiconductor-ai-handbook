@@ -7,7 +7,7 @@ Bắt đầu bằng `git status`, xác nhận nhánh `main` và đọc quy tắc
 - [Quy ước thực hành](rules/lab-conventions.md) áp dụng cho `labs/*.ipynb`.
 - [Quản lý kho và số liệu chuẩn](rules/repo-and-metrics.md) áp dụng khi cập nhật README hoặc trích dẫn kết quả SECOM.
 
-Chỉ sửa `theory/*.md` hoặc `labs/*.ipynb` để khắc phục tham chiếu hỏng. Giữ nguyên thay đổi của người dùng.
+Mặc định bảo vệ `theory/` và `labs/`. Chỉ chỉnh sửa trong phạm vi người dùng đã phê duyệt rõ ràng. Giữ nguyên kết quả đã xác minh, kể cả đầu ra lưu trong notebook. Giữ nguyên thay đổi của người dùng.
 
 ## Definition of Done
 
